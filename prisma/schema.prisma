@@ -1,0 +1,26 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("POSTGRES_PRISMA_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Activity {
+  id                String    @id @default(cuid())
+  code              String
+  name              String
+  client            String?
+  stage             String
+  priority          String    @default("Média")
+  /// Tabela de peças: { columns: string[], rows: string[][] }
+  parts             Json?
+  orderNumber       String?
+  quantityTotal     Int?
+  quantityDelivered Int?
+  dueDate           DateTime?
+  notes             String?
+  createdAt         DateTime  @default(now())
+}

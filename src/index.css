@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background:
+    radial-gradient(1200px 500px at 0% -10%, rgba(59, 130, 246, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(14, 165, 233, 0.10), transparent 60%),
+    #060E1F;
+  background-attachment: fixed;
+}
+
+.kanban-col { min-width: 230px; max-width: 340px; }
+.custom-scroll::-webkit-scrollbar { height: 8px; width: 6px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
+.light-scroll::-webkit-scrollbar { height: 8px; width: 6px; }
+.light-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
