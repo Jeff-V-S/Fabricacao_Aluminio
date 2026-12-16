@@ -1,8 +1,9 @@
 datasource db {
   provider  = "postgresql"
-  // Variáveis criadas pela integração Neon da Vercel
-  url       = env("DATABASE_URL")
-  directUrl = env("DATABASE_URL_UNPOOLED")
+  // Banco próprio do site de alumínio (conexão "ALU" do Neon na Vercel).
+  // Não usar DATABASE_URL: no projeto ela aponta para o banco do painel de produção.
+  url       = env("ALU_POSTGRES_PRISMA_URL")
+  directUrl = env("ALU_POSTGRES_URL_NON_POOLING")
 }
 
 generator client {
