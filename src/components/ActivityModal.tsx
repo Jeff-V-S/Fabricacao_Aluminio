@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { STAGES, STAGE_STYLES, emptyTable } from '../types';
-import type { Activity, NewActivity, PartsTable, Priority, Stage } from '../types';
+import { SERVICE_STYLES, SERVICE_TYPES, STAGES, STAGE_STYLES, emptyTable } from '../types';
+import type { Activity, NewActivity, PartsTable, Priority, ServiceType, Stage } from '../types';
 import { toDateKey } from '../dates';
 import PartsTableEditor from './PartsTableEditor';
 
@@ -34,6 +34,7 @@ export default function ActivityModal({ activity, onClose, onSave }: Props) {
     client: activity?.client ?? '',
     stage: activity?.stage ?? STAGES[0],
     priority: activity?.priority ?? ('Média' as Priority),
+    serviceType: (activity?.serviceType ?? '') as ServiceType | '',
     parts: toTable(activity?.parts),
     orderNumber: activity?.orderNumber ?? '',
     quantityTotal: activity?.quantityTotal?.toString() ?? '',
@@ -76,6 +77,29 @@ export default function ActivityModal({ activity, onClose, onSave }: Props) {
             <label className={LABEL} htmlFor="itemName">Nome do Item / Estrutura</label>
             <input id="itemName" required value={form.name} onChange={e => set('name', e.target.value)}
               placeholder="Ex: Esquadria de Alumínio Tipo A" className={INPUT} />
+          </div>
+          <div>
+            <p className={LABEL} id="serviceTypeLabel">Tipo de serviço</p>
+            <div role="radiogroup" aria-labelledby="serviceTypeLabel" className="grid grid-cols-3 gap-2">
+              {SERVICE_TYPES.map(type => {
+                const active = form.serviceType === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    // Clicar no que já está marcado desmarca.
+                    onClick={() => set('serviceType', active ? '' : type)}
+                    className={`py-2.5 rounded-xl text-sm font-bold uppercase tracking-wide ring-1 transition ${
+                      active ? `${SERVICE_STYLES[type]} shadow` : 'bg-white text-slate-500 ring-slate-300 hover:bg-slate-50 hover:text-slate-700'
+                    }`}
+                  >
+                    {type}
+                  </button>
+                );
+              })}
+            </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>

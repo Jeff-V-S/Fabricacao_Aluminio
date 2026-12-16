@@ -16,7 +16,7 @@ const normalize = (text: string) =>
 
 const matches = (a: Activity, terms: string[]) => {
   const parts = a.parts?.rows.flat().join(' ') ?? '';
-  const haystack = normalize([a.code, a.name, a.client ?? '', a.priority, parts, a.orderNumber ?? '', a.notes ?? ''].join(' '));
+  const haystack = normalize([a.code, a.name, a.client ?? '', a.priority, a.serviceType ?? '', parts, a.orderNumber ?? '', a.notes ?? ''].join(' '));
   return terms.every(term => haystack.includes(term));
 };
 
@@ -63,7 +63,7 @@ export default function App() {
     return run(() => sendAction({ action: 'UPDATE_STAGE', id, stage }));
   };
   const update = (id: string, data: NewActivity) => {
-    setActivities(list => list.map(a => (a.id === id ? { ...a, ...data } : a)));
+    setActivities(list => list.map(a => (a.id === id ? { ...a, ...data, serviceType: data.serviceType || null } : a)));
     return run(() => sendAction({ action: 'UPDATE', id, ...data }));
   };
   const remove = (id: string) => run(() => sendAction({ action: 'DELETE', id }));

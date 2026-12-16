@@ -13,6 +13,8 @@ interface ActionBody {
   code?: string;
   client?: string;
   priority?: string;
+  /** Fabricação, Remodelagem ou Manutenção; vazio apaga. */
+  serviceType?: string | null;
   /** Tabela de peças { columns, rows }. */
   parts?: { columns: unknown[]; rows: unknown[][] } | null;
   orderNumber?: string;
@@ -48,6 +50,7 @@ const toParts = (value: ActionBody['parts']) => {
 
 /** Campos extras da OS, só os que vieram na requisição. */
 const extraFields = (body: ActionBody) => ({
+  ...(body.serviceType !== undefined && { serviceType: body.serviceType || null }),
   ...(body.parts !== undefined && { parts: toParts(body.parts) }),
   ...(body.orderNumber !== undefined && { orderNumber: body.orderNumber }),
   ...(body.quantityTotal !== undefined && { quantityTotal: toQuantity(body.quantityTotal) }),

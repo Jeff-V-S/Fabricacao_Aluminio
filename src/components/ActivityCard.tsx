@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PRIORITY_STYLES, filledRows } from '../types';
+import { PRIORITY_STYLES, SERVICE_STYLES, filledRows } from '../types';
 import type { Activity } from '../types';
 import { daysUntil, formatDate } from '../dates';
 
@@ -57,6 +57,11 @@ export default function ActivityCard({ activity, onPrev, onNext, onEdit, onDelet
           {priority}
         </span>
       </div>
+      {activity.serviceType && SERVICE_STYLES[activity.serviceType] && (
+        <span className={`inline-block mt-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ring-1 ${SERVICE_STYLES[activity.serviceType]}`}>
+          {activity.serviceType}
+        </span>
+      )}
       <h4 className="font-semibold text-slate-800 text-sm mt-2 leading-snug">{activity.name}</h4>
       <p className="flex items-center gap-1 text-xs text-slate-500 mt-1">
         <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 text-slate-400 shrink-0">

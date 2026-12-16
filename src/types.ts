@@ -10,6 +10,16 @@ export const STAGES = [
 export type Stage = (typeof STAGES)[number];
 export type Priority = 'Baixa' | 'Média' | 'Alta';
 
+export const SERVICE_TYPES = ['Fabricação', 'Remodelagem', 'Manutenção'] as const;
+export type ServiceType = (typeof SERVICE_TYPES)[number];
+
+/** Cor do selo de tipo de serviço no card. */
+export const SERVICE_STYLES: Record<ServiceType, string> = {
+  'Fabricação': 'bg-blue-600 text-white ring-blue-600',
+  Remodelagem: 'bg-violet-600 text-white ring-violet-600',
+  'Manutenção': 'bg-orange-500 text-white ring-orange-500'
+};
+
 /** Tabela de peças da OS: cabeçalhos editáveis e linhas de texto livre. */
 export interface PartsTable {
   columns: string[];
@@ -35,6 +45,7 @@ export interface Activity {
   client: string | null;
   stage: Stage;
   priority: Priority;
+  serviceType: ServiceType | null;
   parts: PartsTable | null;
   orderNumber: string | null;
   quantityTotal: number | null;
@@ -51,6 +62,8 @@ export interface NewActivity {
   client: string;
   stage: Stage;
   priority: Priority;
+  /** Vazio = sem tipo definido. */
+  serviceType: ServiceType | '';
   parts: PartsTable;
   orderNumber: string;
   quantityTotal: number | null;

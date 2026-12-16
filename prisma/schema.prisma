@@ -17,6 +17,8 @@ model Activity {
   client            String?
   stage             String
   priority          String    @default("Média")
+  /// Fabricação, Remodelagem ou Manutenção
+  serviceType       String?
   /// Tabela de peças: { columns: string[], rows: string[][] }
   parts             Json?
   orderNumber       String?
