@@ -4,6 +4,7 @@ export const STAGES = [
   'Solda',
   'Acabamento',
   'Furo/Faqueta',
+  'Pronta para Entrega',
   'Conclusão'
 ] as const;
 
@@ -94,6 +95,7 @@ export const STAGE_STYLES: Record<Stage, StageStyle> = {
   'Solda': { label: 'Solda', title: 'Solda', dot: 'bg-blue-500', soft: 'bg-blue-500/15 text-blue-300 ring-blue-500/40' },
   'Acabamento': { label: 'Acabamento', title: 'Acabamento', dot: 'bg-indigo-400', soft: 'bg-indigo-400/15 text-indigo-300 ring-indigo-400/40' },
   'Furo/Faqueta': { label: 'Furo/Faqueta', title: 'Furo / Faqueta', dot: 'bg-violet-400', soft: 'bg-violet-400/15 text-violet-300 ring-violet-400/40' },
+  'Pronta para Entrega': { label: 'P/ Entrega', title: 'Pronta para Entrega', dot: 'bg-amber-400', soft: 'bg-amber-400/15 text-amber-300 ring-amber-400/40' },
   'Conclusão': { label: 'Conclusão', title: 'Conclusão', dot: 'bg-emerald-400', soft: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/40' }
 };
 

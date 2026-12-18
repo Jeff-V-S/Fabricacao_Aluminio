@@ -6,7 +6,7 @@ export default function Metrics({ activities }: { activities: Activity[] }) {
   const pct = activities.length ? Math.round((done / activities.length) * 100) : 0;
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
       {STAGES.map(stage => {
         const style = STAGE_STYLES[stage];
         const count = activities.filter(a => a.stage === stage).length;
