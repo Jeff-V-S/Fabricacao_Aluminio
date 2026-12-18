@@ -21,7 +21,8 @@ const toTable = (value: PartsTable | null | undefined): PartsTable => {
   const width = value.columns.length;
   return {
     columns: value.columns.map(String),
-    rows: value.rows.map(row => Array.from({ length: width }, (_, i) => String(row?.[i] ?? '')))
+    rows: value.rows.map(row => Array.from({ length: width }, (_, i) => String(row?.[i] ?? ''))),
+    done: value.rows.map((_, i) => value.done?.[i] === true)
   };
 };
 

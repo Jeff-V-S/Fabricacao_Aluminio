@@ -25,6 +25,8 @@ export const SERVICE_STYLES: Record<ServiceType, string> = {
 export interface PartsTable {
   columns: string[];
   rows: string[][];
+  /** done[i] = peça da linha i pronta. Pode faltar em OS antigas. */
+  done?: boolean[];
 }
 
 export const DEFAULT_COLUMNS = ['Peça', 'Perfil', 'Comprimento (mm)', 'Largura (mm)', 'Quantidade', 'Obs.'];
@@ -35,9 +37,34 @@ export const emptyTable = (): PartsTable => ({
   rows: Array.from({ length: DEFAULT_ROW_COUNT }, () => DEFAULT_COLUMNS.map(() => ''))
 });
 
+const isFilled = (row: string[]) => row.some(cell => cell.trim() !== '');
+
 /** Linhas com pelo menos uma célula preenchida. */
 export const filledRows = (table: PartsTable | null | undefined) =>
-  table?.rows.filter(row => row.some(cell => cell.trim() !== '')) ?? [];
+  table?.rows.filter(isFilled) ?? [];
+
+/** Peças prontas entre as linhas preenchidas. */
+export const partsProgress = (table: PartsTable | null | undefined) => {
+  let total = 0;
+  let done = 0;
+  table?.rows.forEach((row, i) => {
+    if (!isFilled(row)) return;
+    total++;
+    if (table.done?.[i]) done++;
+  });
+  return { done, total };
+};
+
+/** "1.200,5", "1200,5", "1200.5" ou "4" → número; qualquer outra coisa → null. */
+export const parseNumber = (text: string): number | null => {
+  const t = text.trim().replace(/\s/g, '');
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) return Number(t.replace(/\./g, '').replace(',', '.'));
+  if (/^-?\d+(,\d+)?$/.test(t)) return Number(t.replace(',', '.'));
+  if (/^-?\d+\.\d+$/.test(t)) return Number(t);
+  return null;
+};
+
+export const formatNumber = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 3 });
 
 export interface Activity {
   id: string;

@@ -16,7 +16,7 @@ interface ActionBody {
   /** Fabricação, Remodelagem ou Manutenção; vazio apaga. */
   serviceType?: string | null;
   /** Tabela de peças { columns, rows }. */
-  parts?: { columns: unknown[]; rows: unknown[][] } | null;
+  parts?: { columns: unknown[]; rows: unknown[][]; done?: unknown[] } | null;
   orderNumber?: string;
   quantityTotal?: number | string | null;
   quantityDelivered?: number | string | null;
@@ -42,9 +42,12 @@ const toDueDate = (value: string | null | undefined) => {
 /** Tabela de peças só com texto; null apaga. */
 const toParts = (value: ActionBody['parts']) => {
   if (!value || !Array.isArray(value.columns) || !Array.isArray(value.rows)) return Prisma.DbNull;
+  const done = Array.isArray(value.done) ? value.done : [];
   return {
     columns: value.columns.map(c => String(c ?? '')),
-    rows: value.rows.map(row => (Array.isArray(row) ? row.map(c => String(c ?? '')) : []))
+    rows: value.rows.map(row => (Array.isArray(row) ? row.map(c => String(c ?? '')) : [])),
+    // Uma marca de "pronta" por linha.
+    done: value.rows.map((_, i) => done[i] === true)
   };
 };
 

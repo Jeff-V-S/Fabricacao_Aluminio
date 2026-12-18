@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PRIORITY_STYLES, SERVICE_STYLES, filledRows } from '../types';
+import { PRIORITY_STYLES, SERVICE_STYLES, partsProgress } from '../types';
 import type { Activity } from '../types';
 import { daysUntil, formatDate } from '../dates';
 
@@ -28,7 +28,7 @@ export default function ActivityCard({ activity, onPrev, onNext, onEdit, onDelet
   const priority = activity.priority || 'Média';
   const due = dueInfo(activity);
   const urgent = priority === 'Alta';
-  const partLines = filledRows(activity.parts).length;
+  const parts = partsProgress(activity.parts);
 
   return (
     <div
@@ -80,15 +80,28 @@ export default function ActivityCard({ activity, onPrev, onNext, onEdit, onDelet
         ) : (
           <span className="text-[11px] text-slate-400 italic">Sem data de entrega</span>
         )}
-        {partLines > 0 && (
+        {parts.total > 0 && parts.done === 0 && (
           <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md ring-1 bg-blue-50 text-blue-700 ring-blue-200">
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="w-3.5 h-3.5 shrink-0">
               <path fillRule="evenodd" d="M.99 5.24A2.25 2.25 0 0 1 3.25 3h13.5A2.25 2.25 0 0 1 19 5.25l.01 9.5A2.25 2.25 0 0 1 16.76 17H3.26A2.267 2.267 0 0 1 1 14.74l-.01-9.5Zm8.26 9.52v-.625a.75.75 0 0 0-.75-.75H3.25a.75.75 0 0 0-.75.75v.615c0 .414.336.75.75.75h5.373a.75.75 0 0 0 .627-.74Zm1.5 0a.75.75 0 0 0 .627.74h5.373a.75.75 0 0 0 .75-.75v-.615a.75.75 0 0 0-.75-.75H11.5a.75.75 0 0 0-.75.75v.625Zm6.75-3.63v-.625a.75.75 0 0 0-.75-.75H11.5a.75.75 0 0 0-.75.75v.625c0 .414.336.75.75.75h5.25a.75.75 0 0 0 .75-.75Zm-8.25 0v-.625a.75.75 0 0 0-.75-.75H3.25a.75.75 0 0 0-.75.75v.625c0 .414.336.75.75.75H8.5a.75.75 0 0 0 .75-.75ZM17.5 7.5v-.625a.75.75 0 0 0-.75-.75H11.5a.75.75 0 0 0-.75.75V7.5c0 .414.336.75.75.75h5.25a.75.75 0 0 0 .75-.75Zm-8.25 0v-.625a.75.75 0 0 0-.75-.75H3.25a.75.75 0 0 0-.75.75V7.5c0 .414.336.75.75.75H8.5a.75.75 0 0 0 .75-.75Z" clipRule="evenodd" />
             </svg>
-            {partLines} {partLines === 1 ? 'peça' : 'peças'} na tabela
+            {parts.total} {parts.total === 1 ? 'peça' : 'peças'} na tabela
           </span>
         )}
       </div>
+      {parts.done > 0 && (
+        <div className="mt-2" title="Peças marcadas como prontas na tabela">
+          <div className="flex justify-between text-[11px] mb-1">
+            <span className={`font-semibold ${parts.done === parts.total ? 'text-emerald-600' : 'text-slate-600'}`}>
+              {parts.done === parts.total ? '✓ Todas as peças prontas' : 'Peças prontas'}
+            </span>
+            <span className="tabular-nums font-semibold text-slate-700">{parts.done} de {parts.total}</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+            <div className="h-full rounded-full bg-emerald-500" style={{ width: `${(parts.done / parts.total) * 100}%` }} />
+          </div>
+        </div>
+      )}
       {/* Os botões não devem abrir a OS ao serem clicados. */}
       <div onClick={e => e.stopPropagation()} className={`flex justify-between items-center mt-3 pt-2.5 border-t ${urgent ? 'border-red-200' : 'border-slate-100'}`}>
         <div className="flex items-center gap-1">
